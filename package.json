@@ -1,0 +1,22 @@
+{
+  "name": "who-writes-the-proof",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build",
+    "export": "slidev export --with-clicks false --timeout 60000 --wait 1500 --output who-writes-the-proof.pdf"
+  },
+  "dependencies": {
+    "@fontsource-variable/source-serif-4": "^5.2.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "@fontsource/ibm-plex-sans": "^5.2.0",
+    "@slidev/cli": "53.2.1",
+    "@slidev/theme-default": "0.25.0",
+    "three": "0.187.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.50.0"
+  }
+}

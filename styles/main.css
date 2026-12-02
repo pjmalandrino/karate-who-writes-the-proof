@@ -1,0 +1,197 @@
+/* ------------------------------------------------------------------
+   "Lab notebook" design system
+   Paper, graph grid, serif display figures, mono annotations.
+   One data ink (blue), one alarm ink (red), one proof ink (green).
+   ------------------------------------------------------------------ */
+
+:root {
+  --paper: #f7f6f2;
+  --paper-2: #ecE9df;
+  --ink: #13151a;
+  --ink-2: #464b55;
+  --ink-3: #8b8f98;
+  --rule: rgba(19, 21, 26, 0.14);
+  --grid-minor: rgba(31, 79, 209, 0.05);
+  --grid-major: rgba(31, 79, 209, 0.095);
+
+  --blue: #1f4fd1;
+  --blue-soft: #dfe6fb;
+  --red: #d63d24;
+  --red-soft: #f8ded7;
+  --green: #0b8a62;
+  --green-soft: #d6efe5;
+  --amber: #c4860c;
+  --violet: #6a4bc4;
+  --sky: #2a78d4;
+
+  --serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+html, body, #app { background: #dcd9d0; }
+
+.slidev-layout {
+  position: relative;
+  height: 100%;
+  padding: 64px 80px 72px;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 22px;
+  line-height: 1.45;
+  background-color: var(--paper);
+  overflow: hidden;
+}
+
+/* ---------- type ---------- */
+.slidev-layout h1 {
+  font-family: var(--serif);
+  font-weight: 450;
+  font-size: 54px;
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+  margin: 0;
+  color: var(--ink);
+}
+.slidev-layout h1 em { font-style: italic; font-weight: 400; color: var(--blue); }
+.slidev-layout h2 {
+  font-family: var(--serif);
+  font-weight: 450;
+  font-size: 34px;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+.slidev-layout p { margin: 0; }
+
+.serif { font-family: var(--serif); }
+.mono { font-family: var(--mono); }
+
+/* section marker above titles: "§2 · SIGNAL" */
+.kicker {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.kicker::after {
+  content: '';
+  flex: 0 0 56px;
+  height: 1px;
+  background: var(--ink-3);
+  opacity: 0.6;
+}
+
+/* big numbers */
+.num {
+  font-family: var(--serif);
+  font-weight: 380;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+.label {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.muted { color: var(--ink-3); }
+.tint-blue { color: var(--blue); }
+.tint-red { color: var(--red); }
+.tint-green { color: var(--green); }
+.tint-amber { color: var(--amber); }
+.tint-violet { color: var(--violet); }
+.tint-sky { color: var(--sky); }
+
+/* figure caption, bottom-left, like a paper */
+.caption {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  bottom: 30px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-3);
+  letter-spacing: 0.01em;
+}
+.caption b { color: var(--ink-2); font-weight: 500; }
+
+/* citation marker */
+.ref {
+  font-family: var(--mono);
+  font-size: 0.42em;
+  font-weight: 500;
+  color: var(--blue);
+  vertical-align: super;
+  margin-left: 2px;
+  letter-spacing: 0;
+}
+
+/* hairline rules */
+.rule-t { border-top: 1px solid var(--rule); }
+.rule-b { border-bottom: 1px solid var(--rule); }
+.rule-l { border-left: 1px solid var(--rule); }
+
+/* tag/badge, e.g. VENDOR DATA */
+.tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  line-height: 1.5;
+}
+
+/* 3D / canvas host */
+.stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.stage canvas { display: block; }
+
+/* Slidev click transitions: softer, more "plotted" */
+.slidev-vclick-target { transition: opacity 0.5s ease, transform 0.5s ease; }
+.slidev-vclick-hidden { opacity: 0 !important; transform: translateY(8px); pointer-events: none; }
+
+/* tables */
+.slidev-layout table { border-collapse: collapse; width: 100%; }
+.slidev-layout th {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  text-align: left;
+  padding: 0 16px 12px 0;
+  border-bottom: 1.5px solid var(--ink);
+}
+.slidev-layout td {
+  padding: 16px 16px 16px 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.slidev-layout a { color: var(--blue); text-decoration: none; border-bottom: 1px solid var(--blue-soft); }
+
+/* single discreet source line, bottom-left */
+.src {
+  position: absolute;
+  left: 80px;
+  bottom: 34px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+}
