@@ -6,11 +6,14 @@ import { ref } from 'vue'
 const props = withDefaults(defineProps<{ from?: number, to?: number, n?: number }>(), { from: 0.17, to: 0.40, n: 1000 })
 const host = ref<HTMLElement>()
 
+// dot size relative to the base material: agent PRs must read from the back of the room
+const BLUE_SCALE = 1.9, GREY_SCALE = 0.85
+
 useStage(host, {
   fov: 32,
   setup({ THREE, scene, camera }) {
     const n = props.n, R = 2.55
-    const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), th = new Float32Array(n)
+    const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), th = new Float32Array(n), scale = new Float32Array(n).fill(GREY_SCALE)
     const ga = Math.PI * (3 - Math.sqrt(5))
     for (let i = 0; i < n; i++) {
       const y = 1 - (i / (n - 1)) * 2, r = Math.sqrt(1 - y * y), a = i * ga
@@ -20,7 +23,12 @@ useStage(host, {
     const geo = new THREE.BufferGeometry()
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3))
-    const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.15, vertexColors: true, map: dotTexture(), transparent: true, alphaTest: 0.4, fog: true }))
+    geo.setAttribute('aScale', new THREE.BufferAttribute(scale, 1))
+    const mat = new THREE.PointsMaterial({ size: 0.15, vertexColors: true, map: dotTexture(), transparent: true, alphaTest: 0.4, fog: true })
+    mat.onBeforeCompile = (sh) => {
+      sh.vertexShader = `attribute float aScale;\n${sh.vertexShader.replace('gl_PointSize = size;', 'gl_PointSize = size * aScale;')}`
+    }
+    const pts = new THREE.Points(geo, mat)
 
     const globe = new THREE.Group()
     globe.add(pts)
@@ -42,17 +50,21 @@ useStage(host, {
     scene.fog = new THREE.Fog(PAPER, 10.5, 14.5)
     camera.position.set(0, 0.6, 12)
     camera.lookAt(0, 0, 0)
-    Object.assign(scene.userData, { geo, col, th, n, globe, share: 0, cBlue: new THREE.Color(BLUE), cGrey: new THREE.Color(0xB9BDC4) })
+    Object.assign(scene.userData, { geo, col, th, scale, n, globe, share: 0, cBlue: new THREE.Color(BLUE), cGrey: new THREE.Color(0xB9BDC4) })
   },
   frame({ scene, t, dt, clicks, still }) {
     const u = scene.userData
     const target = clicks >= 1 ? props.to : t > 0.4 ? props.from : 0
     u.share = still ? props.to : u.share + (target - u.share) * Math.min(1, dt * 2.2)
     for (let i = 0; i < u.n; i++) {
-      const c = u.th[i] < u.share ? u.cBlue : u.cGrey
+      const agent = u.th[i] < u.share
+      const c = agent ? u.cBlue : u.cGrey
+      const size = agent ? BLUE_SCALE : GREY_SCALE
+      u.scale[i] = still ? size : u.scale[i] + (size - u.scale[i]) * Math.min(1, dt * 6)
       u.col[i * 3] = c.r; u.col[i * 3 + 1] = c.g; u.col[i * 3 + 2] = c.b
     }
     u.geo.attributes.color.needsUpdate = true
+    u.geo.attributes.aScale.needsUpdate = true
     u.globe.rotation.y = (still ? 0.8 : t * 0.12)
   },
 })

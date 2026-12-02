@@ -39,9 +39,62 @@ bare: true
 </div>
 
 <!--
-[0:00] One sentence on who I am. Advisor at Karate Labs, CTO of a 70-person services company.
+[0:00] Title, then straight to the next slide.
 Set the contract for the next 20 minutes: numbers first, then what a pipeline can look like, then one conclusion.
 (The figure on the right: a lattice of changes, a verification plane sweeping through it. Green proven, red caught, grey never looked at. That is the talk.)
+-->
+
+---
+
+<h1>Pier-Jean Malandrino</h1>
+<div class="serif mt-2" style="font-size: 30px; line-height: 1.2; color: var(--ink-2)">Software architect &amp; independent researcher</div>
+
+<div class="who">
+  <div>
+    <div class="role">CTO</div>
+    <div class="name">SCUB</div>
+    <div class="what">80-person<br>services company</div>
+    <img src="/qr/linkedin.svg" alt="QR code: LinkedIn profile">
+    <div class="url">in/pier-jean-malandrino</div>
+  </div>
+  <div>
+    <div class="role">Advisor</div>
+    <div class="name">Karate Labs</div>
+    <div class="what">UI product strategy<br>and AI</div>
+    <img src="/qr/karate.svg" alt="QR code: karatelabs.io">
+    <div class="url">karatelabs.io</div>
+  </div>
+  <div>
+    <div class="role">Open source</div>
+    <div class="name">Docling Studio</div>
+    <div class="what">document intelligence<br>for AI agents</div>
+    <img src="/qr/docling-studio.svg" alt="QR code: Docling Studio on GitHub">
+    <div class="url">scub-france/docling-Studio</div>
+  </div>
+  <div>
+    <div class="role">Open source</div>
+    <div class="name">LLVQ-Tetra</div>
+    <div class="what">2-bit LLM weights,<br>in Rust</div>
+    <img src="/qr/llvq-tetra.svg" alt="QR code: LLVQ-Tetra on GitHub">
+    <div class="url">pjmalandrino/llvq-tetra</div>
+  </div>
+</div>
+
+<style>
+.who { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 36px; margin-top: 34px; }
+.who > div { border-top: 2px solid var(--ink); padding-top: 14px; }
+.who .role { font-family: var(--mono); font-size: 18px; font-weight: 600; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.who .name { font-family: var(--serif); font-size: 40px; font-weight: 450; line-height: 1.1; letter-spacing: -.025em; white-space: nowrap; margin-top: 8px; }
+.who .what { font-family: var(--serif); font-size: 21px; line-height: 1.25; color: var(--ink-2); margin-top: 8px; }
+.who img { display: block; width: 100%; aspect-ratio: 1; margin-top: 18px; }
+.who .url { font-family: var(--mono); font-size: 14px; line-height: 1.2; color: var(--ink-2); white-space: nowrap; margin-top: 10px; }
+</style>
+
+<!--
+[0:30] Thirty seconds, no more. CTO of SCUB, an 80-person services company. Advisor at Karate Labs on UI product strategy and AI, so I am not neutral, say it.
+Docling Studio: the open source project I started, built with coding agents. That is where the question of this talk comes from.
+LLVQ-Tetra: 2-bit quantization of LLM weights, in Rust. One sentence, do not explain the Leech lattice.
+Leave the QR codes up a few seconds: LinkedIn, Karate Labs, then the two repos.
 -->
 
 ---
@@ -337,7 +390,7 @@ clicks: 2
 <div class="mt-8"><Inversion /></div>
 
 <div v-click="2" class="mt-8 text-center">
-  <span class="serif" style="font-size: 44px; font-weight: 520">QA is the only way to <em class="tint-green">keep the pace.</em></span>
+  <span class="serif" style="font-size: 44px; font-weight: 520">Agentic QA is the only way to <em class="tint-green">keep the pace.</em></span>
 </div>
 
 
